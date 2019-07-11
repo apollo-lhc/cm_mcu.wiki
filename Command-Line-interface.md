@@ -1,7 +1,12 @@
 # Command line interface
-The CL is available via the UART (front panel or eventually Zynq). As of 7/3 the available commands are listed below. 
+The CL is available via the UART (front panel or eventually Zynq). As of 7/11 the available commands are listed below. 
 
-The I2C controllers that can be currently addressed are I2C 1 (for power supplies) and 4 (for FF devices).
+The I2C controllers that can be currently addressed are 
+1. I2C 1 (for power supplies)
+2. I2C 2 (for clock synthesizer)
+3. I2C 3 (for FF devices on the VU7P)
+4. I2C 4 (for FF devices on the KU15P)
+5. I2C 6 (for the two FPGAs)
 
 ```
 help:

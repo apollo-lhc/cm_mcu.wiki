@@ -13,6 +13,7 @@ The I2C controllers that can be currently addressed are
 * to use the command line interface to manipulate the I2C 1 device you must first stop the monitoring task which reads the PMBUS status registers. This can be done via `task MON suspend` and restarted via `task MON resume`. The way this is implemented it just freezes the FreeRTOS task, so there might be some residual errors when you restart the task.
 
 
+
 The output of the help command is listed below.
 ```
 help:
@@ -28,7 +29,7 @@ i2crr <address> <reg> <number of bytes>
  Read I2C controller. Addr in hex
 i2cw <address> <number of bytes> <value>
  Write I2C controller.
-i2cwr <address> <reg> <number of bytes>
+i2cwr <address> <reg> <number of bytes> <value>
  Write I2C controller.
 i2c_scan
  Scan current I2C bus.

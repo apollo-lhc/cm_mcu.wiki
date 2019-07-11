@@ -19,3 +19,5 @@ POW		       40943		<1%
 MON		       46038		<1%
 ```
 The tasks are a console task `CON`, a task to monitor input voltages via the built-in ADC `ADC`, a task to manipulate the red LED `LED`, a task to monitor the PMBUS registers on the power supplies `MON` and a supply to monitor the DC-DC power supplies themselves `POW`. The `IDLE` task is the FreeRTOS idle task. 
+
+See the table above right for other wiki pages.

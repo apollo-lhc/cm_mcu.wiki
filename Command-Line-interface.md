@@ -16,31 +16,52 @@ The I2C controllers that can be currently addressed are
 
 The output of the help command is listed below.
 ```
-help:
- Lists all the registered commands
-
-task-stats
- Displays a table showing the state of each FreeRTOS task
+adc
+ Displays a table showing the state of ADC inputs.
+alm (clear|status|settemp #)
+ Get or clear status of alarm task.
+ff
+ Displays a table showing the state of FF modules.
+bootloader
+ Call the boot loader
+eeprom_read <address> 
+ Reads 4 bytes from EEPROM. Address should be a multiple of 4.
+eeprom_write <address> <data>
+ Writes <data> to <address> in EEPROM. <address> should be a multiple of 4.
+eeprom_info
+ Prints information about the EEPROM.
+fpga
+ Displays a table showing the state of FPGAs.
+fpga_reset (k|v)
+ Resets either the KU15P or VU7P FPGA according to argument
 i2cr <address> <number of bytes>
  Read I2C controller. Addr in hex.
-i2c_base <device>
- Set I2C controller number. Value between 0-9.
 i2crr <address> <reg> <number of bytes>
  Read I2C controller. Addr in hex
+i2c_base <device>
+ Set I2C controller number. Value between 0-9.
 i2cw <address> <number of bytes> <value>
  Write I2C controller.
-i2cwr <address> <reg> <number of bytes> <value>
+i2cwr <address> <reg> <number of bytes>
  Write I2C controller.
 i2c_scan
  Scan current I2C bus.
-pwr (on|off|status)
- Turn on or off all power.
 led (0-4)
  Manipulate red LED.
 mon <#>
  Displays a table showing the state of power supplies.
-adc
- Displays a table showing the state of ADC inputs.
+pwr (on|off|status)
+ Turn on or off all power.
+restart_mcu
+ Restart mcu
+simple_sensor
+ Displays a table showing the state of temps.
+task-stats
+ Displays a table showing the state of each FreeRTOS task
 task <name> <command>
  Manipulate task <name>. Options are suspend and restart.
+uptime 
+ uptime in minutes
+version
+ Displays information about MCU firmware
 ```

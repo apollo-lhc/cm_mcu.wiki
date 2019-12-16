@@ -1,6 +1,6 @@
 This describes the slave that responds to the IPMC for basic communication with the shelf manager.
 
-The values that are returned are 8 bit ints.
+The values that are returned are 8 bit unsigned ints.
 Special values are
 * 0xFF -- device not powered/present
 * 0xFE -- data is stale

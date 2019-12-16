@@ -1,5 +1,7 @@
 This describes the slave that responds to the IPMC for basic communication with the shelf manager.
 
+All access is registered access. All registers are read-only. non-registered access is undefined behavior. Reads outside the register list will return undefined values. 
+
 The values that are returned are 8 bit unsigned ints.
 Special values are
 * 0xFF -- device not powered/present

@@ -10,7 +10,7 @@ One can recover the board with the SEGGER JTAG programmer with the following ste
 1. From `BUTool.exe`, write `0` to the MCU to return the MCU to reset (`CM.CM1.CTRL.ENABLE_UC`)
 1. Turn off the power on the Apollo
 
-At this point the board should be recovered. You will have to reprogram the flash. 
+At this point the board should be recovered. You will have to reprogram the flash. Note that this will likely also wipe the internal eeprom. 
 
 ### What about the JTAG jumpers?
 When the MCU is really hosed the FPGAs have no power, and as such they won’t even respond to the JTAG boundary scan instruction. At this point I think you need to set the jumpers to take the FPGAs out of the chain.

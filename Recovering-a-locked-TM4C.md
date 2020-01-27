@@ -13,14 +13,14 @@ One can recover the board with the SEGGER JTAG programmer with the following ste
 At this point the board should be recovered. You will have to reprogram the flash. Note that this will likely also wipe the internal eeprom. 
 
 ### What about the JTAG jumpers?
-When the MCU is really hosed the FPGAs have no power, and as such they won’t even respond to the JTAG boundary scan instruction. At this point I think you need to set the jumpers to take the FPGAs out of the chain.
+When the MCU is really hosed the FPGAs have no power, and as such they won’t even respond to the JTAG boundary scan instruction. At this point you need to set the jumpers to take the FPGAs out of the chain.
 
 ### Re-programming via JLinkExe
 The command-line programmer can be invoked to program the main program and the boot loader.  To call a command file you need to run `JLinkExe` with the `-CommandFile` option, e.g.,
 ```
 % JLinkExe -CommandFile script.cmd
 ```
-The relevant scripts are shown below, first, for the main program, then for the boot loader. In each case you need to set the `JTagConf` option, depending on which parts are in the JTAG chain.  The IR register length is 12 bits for the VUXP class and 6 bits for the KUXP class of Xilinx FPGAs.
+The relevant scripts are shown below, first, for the main program, then for the boot loader. In each case you need to set the `JTagConf` option, depending on which parts are in the JTAG chain. The two arguments are the length of the combined length of the IR chain _before_ the MCU and the number of devices before the MCU.  The IR register length is 12 bits for the VUXP class and 6 bits for the KUXP class of Xilinx FPGAs, and the MCU is the last device in the JTAG chain.
 ```
 [wittich@axion v012]$ cat jlinkload.cmd 
 // this is a command file for JLINK

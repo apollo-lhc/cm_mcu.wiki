@@ -1,4 +1,4 @@
-The micro-controller code is stored in FLASH but runs entirely out of SRAM.  The memory layout of the microcontroller is show below.
+The micro-controller code is stored in FLASH but runs entirely out of SRAM.  The memory layout of the microcontroller is show below. There are two programs, a boot loader and the main program. The boot loader is a mild customization of the boot loader included in the Tivaware package and can be found under `cm_mcu/boot_loader` in the repository.
 
 | Address range | what | comment |  
 | --------------| -------| ----    |

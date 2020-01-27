@@ -16,7 +16,7 @@ At this point the board should be recovered. You will have to reprogram the flas
 When the MCU is really hosed the FPGAs have no power, and as such they won’t even respond to the JTAG boundary scan instruction. At this point I think you need to set the jumpers to take the FPGAs out of the chain.
 
 ### Re-programming via JLinkExe
-The command-line programmer can be invoked to program the main program and the boot loader.  To call a command file you need to run `JLinkExe` with the `-cmdfile` option, e.g.,
+The command-line programmer can be invoked to program the main program and the boot loader.  To call a command file you need to run `JLinkExe` with the `-CommandFile` option, e.g.,
 ```
 % JLinkExe -CommandFile script.cmd
 ```

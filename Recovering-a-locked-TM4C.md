@@ -20,6 +20,9 @@ The command-line programmer can be invoked to program the main program and the b
 ```
 % JLinkExe -CommandFile script.cmd
 ```
+CAUTION: **You must reprogram the main program _before_ the boot loader**
+
+
 The relevant scripts are shown below, first, for the main program, then for the boot loader. In each case you need to set the `JTagConf` option, depending on which parts are in the JTAG chain. The two arguments are the length of the combined length of the IR chain _before_ the MCU and the number of devices before the MCU.  The IR register length is 12 bits for the VUXP class and 6 bits for the KUXP class of Xilinx FPGAs, and the MCU is the last device in the JTAG chain.
 ```
 [wittich@axion v012]$ cat jlinkload.cmd 

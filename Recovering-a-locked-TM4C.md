@@ -13,6 +13,7 @@ One can recover the board with the SEGGER JTAG programmer with the following ste
 ipmitool -H 192.168.10.171 -P "" -t 0x86 mc reset cold 
 ```
 where -H needs the IP address of the shelf manager and 0x86 is the address of the board you want to power cycle. note this is not a graceful reboot but just cuts the power. 
+1. Reprogram the board as described below.
 
 At this point the board should be recovered. You will have to reprogram the flash. Note that this will likely also wipe the internal eeprom. 
 

@@ -8,12 +8,16 @@ One can recover the board with the SEGGER JTAG programmer with the following ste
 1. Repeat previous step.
 1. From `BUTool.exe`, write `1` to the MCU to take it out of reset (`CM.CM1.CTRL.ENABLE_UC`)
 1. From `BUTool.exe`, write `0` to the MCU to return the MCU to reset (`CM.CM1.CTRL.ENABLE_UC`)
-1. Turn off the power on the Apollo
+1. Turn off the power on the Apollo via a hard reset. Via the `ipmitool` command this is achieved via 
+```
+ipmitool -H 192.168.10.171 -P "" -t 0x86 mc reset cold 
+```
+where -H needs the IP address of the shelf manager and 0x86 is the address of the board you want to power cycle. note this is not a graceful reboot but just cuts the power. 
 
 At this point the board should be recovered. You will have to reprogram the flash. Note that this will likely also wipe the internal eeprom. 
 
 ### What about the JTAG jumpers?
-When the MCU is really hosed the FPGAs have no power, and as such they won’t even respond to the JTAG boundary scan instruction. At this point you need to set the jumpers to take the FPGAs out of the chain.
+When the MCU is really hosed the FPGAs have no power, and as such they won’t even respond to the JTAG boundary scan instruction. At this point you need to set the jumpers to take the FPGAs out of the chain and reprogram via `JLinkExe`. 
 
 ### Re-programming via JLinkExe
 The command-line programmer can be invoked to program the main program and the boot loader.  To call a command file you need to run `JLinkExe` with the `-CommandFile` option, e.g.,

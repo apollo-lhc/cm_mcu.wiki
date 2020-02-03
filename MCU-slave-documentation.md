@@ -1,5 +1,7 @@
 This describes the slave that responds to the IPMC for basic communication with the shelf manager.
 
+The slave responds to address 0x40 on the bus. 
+
 All access is registered access. All registers are read-only. non-registered access is undefined behavior. Reads outside the register list will return undefined values. 
 
 The values that are returned are 8 bit unsigned ints.

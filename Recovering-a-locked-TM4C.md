@@ -20,6 +20,9 @@ When the MCU is really hosed the FPGAs have no power, and as such they won’t e
 ### FORCE_JTAG
 The SEGGER programmer requires the FORCE_JTAG jumper to be set when the CM is mated to a SM. Remember to remove this jumper when you are done. 
 
+### Power the FPGAs
+if you can, power up the FPGAs before trying to do anything (assuming they are in the JTAG chain.)
+
 ### Re-programming via JLinkExe
 The command-line programmer can be invoked to program the main program and the boot loader.  To call a command file you need to run `JLinkExe` with the `-CommandFile` option, e.g.,
 ```

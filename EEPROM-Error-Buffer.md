@@ -20,3 +20,4 @@ The error codes currently in use are listed below.
 | --------------| ----    |
 | RESTART| N/A | 
 | RESET_BUFFER| N/A | 
+| TEMP_HIGH| Temperature (C) | 

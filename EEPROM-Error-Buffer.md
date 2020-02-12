@@ -22,5 +22,7 @@ The error codes currently in use are listed below.
 | TEMP_NORMAL| N/A | 
 
 The counter keeps track of repeated entries with the same error code. The first instance of an error code is recorded in its own entry, and the second instance creates another entry in which the counter will increment for as many times as the error code is repeated. If the counter reaches its maximum value, a new entry will be made, starting again at 0.
+
 For the sake of the EEPROM endurance, the counter is only updated in the EEPROM entry for every 4 messages it receives. The error data and timestamp are also updated with the counter.
+
 The (most accurate) counter, stored in software, can be viewed by calling `buffer_info`.

@@ -2,17 +2,15 @@ The TM4C EEPROM is being used to implement a ring buffer to store error messages
 
 Each buffer entry is one 4-byte word, currently configured as such
 
-| 2 bytes | 1 byte| 1 byte|  
-| --------------| -------| ----    |
-| timestamp  | error code | error data | 
+| 2 bytes | 4 bits | 4 bits| 1 byte|  
+| --------------| -------| -------| ----    |
+| timestamp  | message counter | error code | error data | 
 
-The sizes of the error code and error data can be set by ERRCODE_OFFSET, in case more error codes (or bits of data) are required.
+The sizes of the counter, error code and error data can be set by COUNTER_OFFSET, ERRCODE_OFFSET, and ERRDATA_OFFSET
 
-`errbuffer_entry(errcode, errdata)` can be used to create a buffer entry.
+`errbuffer_put(ebuf, errcode, errdata)` is used to put a new entry in the buffer.
 
-`errbuffer_put(ebuf, entry)` is used to put the entry in the buffer.
-
-From the CLI, `buffer_in <entry>` can be used to manually add an entry, and `buffer_out` prints past entries, the number of which are defined by EBUF_NGET.
+From the CLI, `buffer_in <code>` can be used to manually add an error code, and `buffer_out` prints past entries, the number of which are defined by EBUF_NGET.
 
 The error codes currently in use are listed below.
 
@@ -22,3 +20,7 @@ The error codes currently in use are listed below.
 | RESET_BUFFER| N/A | 
 | TEMP_HIGH| Temperature (C) | 
 | TEMP_NORMAL| N/A | 
+
+The counter keeps track of repeated entries with the same error code. The first instance of an error code is recorded in its own entry, and the second instance creates another entry in which the counter will increment for as many times as the error code is repeated. If the counter reaches its maximum value, a new entry will be made, starting again at 0.
+For the sake of the EEPROM endurance, the counter is only updated in the EEPROM entry for every 4 messages it receives. The error data and timestamp are also updated with the counter.
+The (most accurate) counter, stored in software, can be viewed by calling `buffer_info`.

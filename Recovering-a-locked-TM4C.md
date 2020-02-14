@@ -1,8 +1,41 @@
 The TM4C Tina microcontroller on the CM can lock up under certain circumstances, in such a way that the JTAG interface is no longer accessible for anything except the most basic boundary scan. You cannot use this to reload the board, for instance, nor can you debug the application. It’s not exactly clear to me how one gets into this situation, but it has happened numerous times.
 
+## How to recognize a locked TM4C
+The symptom is as follows. Launch `JLinkExe`, type `connect` and follow the prompts. For a locked TM4C the output looks as follows.
+```
+Connecting to target via JTAG
+TotalIRLen = 4, IRPrint = 0x01
+JTAG chain detection found 1 devices:
+ #0 Id: 0x4BA00477, IRLen: 04, CoreSight JTAG-DP
+Scanning AP map to find all available APs
+AP[0]: Stopped AP scan as end of AP map seems to be reached
+Iterating through AP map to find AHB-AP to use
+Scanning AP map to find all available APs
+AP[0]: Stopped AP scan as end of AP map seems to be reached
+Iterating through AP map to find AHB-AP to use
+TotalIRLen = 4, IRPrint = 0x01
+JTAG chain detection found 1 devices:
+ #0 Id: 0x4BA00477, IRLen: 04, CoreSight JTAG-DP
+
+****** Error: Could not find core in Coresight setup
+TotalIRLen = 4, IRPrint = 0x01
+JTAG chain detection found 1 devices:
+ #0 Id: 0x4BA00477, IRLen: 04, CoreSight JTAG-DP
+TotalIRLen = 4, IRPrint = 0x01
+JTAG chain detection found 1 devices:
+ #0 Id: 0x4BA00477, IRLen: 04, CoreSight JTAG-DP
+Cannot connect to target.
+J-Link>q
+```
+If instead you get something that says that the JTAG output is not changing this suggests that the FPGAs are in the chain and they are not powered or the JTAG chain is interrupted for another reason.
+
+## Recovery steps
+The recovery is outlined in the TM4C1290NCPDT is described in section 4.3.4.3 of the data sheet, 'Recovering a "Locked" Microcontroller.' The board needs to be held in reset the entire time.
+
+## How to recover the board when it's paired with a SM
 One can recover the board with the SEGGER JTAG programmer with the following steps.  This assumes you are using a mated SM+CM.
 1. Connect the segger to the front panel JTAG connector.
-1. Ensure that the SM does not automatically power on the CM. (as of 12/2019 this requires manipulation of the Zynq software.) This means that the MCU is held in reset since power-on. 
+1. Ensure that the SM does not automatically power on the CM/release it from reset. As of 2/2020 this is achieved by editing the `/etc/sm_boot` configuration file on the synq. This means that the MCU is held in reset since power-on. 
 1. Open the `JLinkExe` program. 
 1. Type `unlock LMS3xxx 1`. Don’t yet power cycle.
 1. Repeat previous step.

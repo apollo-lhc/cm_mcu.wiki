@@ -9,7 +9,6 @@ The I2C controllers that can be currently addressed are
 5. I2C 6 (for the two FPGAs)
 
 ## Nota Bene
-* the ADC command output for the last four outputs (ADCIN 16-19) are weird. This affects the 3.3V, the V_MGTY2_VCCAUX, V_MGTY2_AVCC and V_MGTY2_AVTT voltages. Please ignore these values.
 * to use the command line interface to manipulate the I2C 1 device you must first stop the monitoring task which reads the PMBUS status registers. This can be done via `task MON suspend` and restarted via `task MON resume`. The way this is implemented it just freezes the FreeRTOS task, so there might be some residual errors when you restart the task.
 
 

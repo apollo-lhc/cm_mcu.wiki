@@ -10,7 +10,7 @@ The sizes of the counter, error code and error data can be set by COUNTER_OFFSET
 
 `errbuffer_put(ebuf, errcode, errdata)` is used to put a new entry in the buffer.
 
-From the CLI, `buffer_in <code>` can be used to manually add an error code, and `buffer_out` prints past entries, the number of which are defined by EBUF_NGET.
+From the CLI, `buffer_in <code>` can be used to manually add an error code, and `buffer_out <n>` prints n past entries.
 
 The error codes currently in use are listed below.
 

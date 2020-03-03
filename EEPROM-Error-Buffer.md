@@ -2,7 +2,7 @@ The TM4C EEPROM is being used to implement a ring buffer to store error messages
 
 Each buffer entry is one 4-byte word, currently configured as such
 
-| 2 bytes | 4 bits | 4 bits| 1 byte|  
+| 2 bytes | 4 bits | 5 bits| 7 bits|  
 | --------------| -------| -------| ----    |
 | timestamp  | message counter | error code | error data | 
 

@@ -18,8 +18,9 @@ The error codes currently in use are listed below.
 | --------------| ----    |
 | RESTART| N/A | 
 | RESET_BUFFER| N/A | 
-| TEMP_HIGH| Temperature (C) | 
-| TEMP_NORMAL| N/A | 
+| TEMP_HIGH(status) | Temperature (C) | 
+
+The temperature warnings are the only warnings with the most significant bit set to 1. The remaining 4 bits hold the status integer, which describes which devices are over their threshold temperatures. The temperature stored in the data field corresponds to that of the device furthest over its threshold temperature.
 
 The counter keeps track of repeated entries with the same error code. The first instance of an error code is recorded in its own entry, and the second instance creates another entry in which the counter will increment for as many times as the error code is repeated. If the counter reaches its maximum value, a new entry will be made, starting again at 0.
 

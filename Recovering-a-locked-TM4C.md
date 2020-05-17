@@ -102,3 +102,5 @@ connect
 loadbin ./bl_main.bin,0x0
 exit
 ```
+#### Resetting the MCU via `JLinkExe`
+To reset the MCU from the `JLinkExe` command line, type `r` (reset) followed by `g` (go). Without the "go" nothing will happen. 

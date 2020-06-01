@@ -37,5 +37,5 @@ For the sake of the EEPROM endurance, the counter is only updated in the EEPROM 
 
 The (most accurate) counter, stored in software, can be viewed by calling `buffer_info`.
 
-## Continue Codes
+### Continue Codes
 For error codes that require longer data fields than 7 bits, "continue codes" can be used. If a continue code is used in a message, it means that it's data field is a continuation of the previous message. Multiple continue codes can follow an error code in order to extend the data field to the required length, but the number of continue codes associated with each type of error code must be constant. For this reason, error codes that use continue codes should have special functions (see `errbuffer_temp_high` in `utils.c`) which send the error code and continue codes to the logger in one function call.

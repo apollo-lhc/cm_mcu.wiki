@@ -24,3 +24,8 @@ The checkout procedure should include programming the ID prom information. The i
 1. Enter the board revision. ADD COMMAND.
 1. Enter the firefly configuration. ADD COMMAND. 
 1. Reset the error buffer. ADD COMMAND.
+
+# Mate with service module
+All tests below should be done _after_ the CM and SM are mated, and in a shelf. 
+# Link Testing
+1. How to evaluate links/fireflies

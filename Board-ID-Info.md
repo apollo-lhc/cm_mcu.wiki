@@ -16,4 +16,4 @@ Block 1 is password-protected so that the ID information is not accidentally rew
 
 To set the firefly configuration register, type `set_id 12345678 44 <mask>`, where 12345678 is the password as mentioned in the previous paragraph, and 0x44 is the address for this configuration register. 
 
-To set the serial number, type `set_id 12345678 40 <number>`.
+To set the serial number, you need to do a read-modify-write since it is in a word with the rev number. TBA.

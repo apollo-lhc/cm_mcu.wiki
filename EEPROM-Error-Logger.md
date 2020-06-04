@@ -1,4 +1,4 @@
-The TM4C EEPROM is being used to implement a ring buffer to store error messages. The EEPROM has 96 blocks of 16 words each, and as of now (Jan 29, 2020), only block 1 is being used for other purposes. To set the block range used by the buffer, set macros EBUF_MINBLK and EBUF_MAXBLK in `utils.h`. The buffer will use every block in the range [EBUF_MINBLK, EBUF_MAXBLK], inclusive. After changing buffer size, or if the EEPROM is ever reset, use the CLI command `errorlog_reset`.
+The TM4C EEPROM is being used to implement a ring buffer to store error messages. The EEPROM has 96 blocks of 16 words each, and as of now, only block 1 is being used for other purposes. To set the block range used by the buffer, set macros EBUF_MINBLK and EBUF_MAXBLK in `utils.h`. The buffer will use every block in the range [EBUF_MINBLK, EBUF_MAXBLK], inclusive. After changing buffer size, or if the EEPROM is ever reset, use the CLI command `errorlog_reset`.
 
 Each buffer entry is one 4-byte word, currently configured as such
 

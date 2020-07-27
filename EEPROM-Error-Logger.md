@@ -2,7 +2,7 @@ The TM4C EEPROM is being used to implement a ring buffer to store error messages
 
 Each buffer entry is one 4-byte word, currently configured as such
 
-| 2 bytes | 4 bits | 5 bits| 7 bits|  
+| 2 bytes | 3 bits | 5 bits| 8 bits|  
 | --------------| -------| -------| ----    |
 | timestamp  | message counter | error code | error data | 
 
@@ -25,7 +25,7 @@ The error codes currently in use are listed below.
 | Hard Fault | ISRNUM |
 | Assertion Failed | N/A |
 | Stack Overflow | N/A |
-| Power Failure | Failed supply number |
+| Power Failure | Failed supply mask |
 | Temp High | TM4C, FPGA, FF, DCDC temps | 
 
 When adding new error codes, the macros corresponding to codes that use the data field should be greater than EBUF_WITH_DATA. This will require that 'errorlog' prints out the data field for that error code by default.
@@ -38,4 +38,4 @@ For the sake of the EEPROM endurance, the counter is only updated in the EEPROM 
 The (most accurate) counter, stored in software, can be viewed by calling `buffer_info`.
 
 ### Continue Codes
-For error codes that require longer data fields than 7 bits, "continue codes" can be used. If a continue code is used in a message, it means that it's data field is a continuation of the previous message. Multiple continue codes can follow an error code in order to extend the data field to the required length, but the number of continue codes associated with each type of error code must be constant. For this reason, error codes that use continue codes should have special functions (see `errbuffer_temp_high` in `utils.c`) which send the error code and continue codes to the logger in one function call.
+For error codes that require longer data fields than 8 bits, "continue codes" can be used. If a continue code is used in a message, it means that it's data field is a continuation of the previous message. Multiple continue codes can follow an error code in order to extend the data field to the required length, but the number of continue codes associated with each type of error code must be constant. For this reason, error codes that use continue codes should have special functions (see `errbuffer_temp_high` in `utils.c`) which send the error code and continue codes to the logger in one function call.

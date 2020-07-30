@@ -35,7 +35,7 @@ The recovery is outlined in the TM4C1290NCPDT is described in section 4.3.4.3 of
 ## How to recover the board when it's paired with a SM
 One can recover the board with the SEGGER JTAG programmer with the following steps.  This assumes you are using a mated SM+CM.
 1. Connect the segger to the front panel JTAG connector.
-1. Ensure that the SM does not automatically power on the CM/release it from reset. As of 2/2020 this is achieved by editing the `/etc/sm_boot` configuration file on the synq. This means that the MCU is held in reset since power-on. 
+1. Ensure that the SM does not automatically power on the CM/release it from reset. As of 2/2020 this is achieved by editing the `/etc/sm_boot` configuration file on the Zynq. This means that the MCU is held in reset since power-on. 
 1. Open the `JLinkExe` program. 
 1. Type `unlock LM3Sxxx 1`. Don’t yet power cycle.
 1. Repeat previous step.
@@ -43,7 +43,7 @@ One can recover the board with the SEGGER JTAG programmer with the following ste
 1. From `BUTool.exe`, write `0` to the MCU to return the MCU to reset (`write CM.CM_1.CTRL.ENABLE_UC 0`)
 1. Turn off the power on the Apollo via a hard reset. Via the `ipmitool` command this is achieved via 
 `ipmitool -H 192.168.10.171 -P "" -t 0x86 mc reset cold`, where -H needs the IP address of the shelf manager and 0x86 is the address of the board you want to power cycle. Beware this is not a graceful reboot but just cuts the power. 
-1. Reprogram the board as described below.
+1. Reprogram the board as described below, *after ensuring that the board is not held in reset*.
 
 At this point the board should be recovered. You will have to reprogram the flash. Note that this will likely also wipe the internal eeprom. 
 

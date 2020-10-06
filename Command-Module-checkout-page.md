@@ -4,8 +4,13 @@
 
 **Before powering on the CM.**
 
+Instructions for CM V1
+
 # Dip switch settings
 1. Check that the dip switches are set appropriately to indicate which FPGAs are mounted 
+1. Put the JTAG jumpers in a position such that only the MCU is in the JTAG chain. 
+1. Load the latest version of the CM_MCU binary (cm_mcu.bin) into the MCU. Get the binary at the [release page](https://github.com/apollo-lhc/cm_mcu/releases). Also load the boot loader (bl_main.bin). See this wiki page for details on how to load the binaries: [[Recovering a locked TM4C]]
+1. Put the JTAG jumpers such that only the FPGAs are in the JTAG chain. 
 1. Other dip switch settings? 
 
 **Now the board can be powered on.**

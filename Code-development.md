@@ -8,7 +8,7 @@ This is all that is strictly necessary.
 
 If you want to use an IDE there are two options.
 * Eclipse CDT. This is the basic Eclipse IDE for C/C++ programming. To make things easier it is suggested to grab it from [this specialized version for microcontrollers](https://gnu-mcu-eclipse.github.io). Install the binary from 'downloads' on this page. This includes not just the Eclipse and CDT but also specializations for working with ARM microcontrollers.
-* Another alternative ie [Visual Studio Code](https://code.visualstudio.com). This more modern IDE is good but takes some tweaking to get it to work with makefile projects. You need to generate a `compile_commands.json` file to make cross-references work properly, and also need to define custom rules to invoke `make`.
+* An alternative is [Visual Studio Code](https://code.visualstudio.com). This more modern IDE is good but takes some tweaking to get it to work with makefile projects. You need to generate a `compile_commands.json` file to make cross-references work properly, and also need to define custom rules to invoke `make`.
 
 ## Source code management with git/GitHub
 

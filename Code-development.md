@@ -47,7 +47,8 @@ make -j DEBUG=1 VERBOSE=1
 for a debug build with full screen printout.
 
 ### Setting up the Eclipse project
-To be added.
+1. After downloading the code, start eclipse and import the code via File>New>Makefile Project with existing code. The code should mostly work now, but some tweaks need to be added. 
+1. 
 
 ### creating a `compile_commands.json`
 The python package `compiledb` can be used for this purpopse. Once installed (e.g. with `pip`) call it with

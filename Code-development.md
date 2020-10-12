@@ -53,7 +53,14 @@ for a debug build with full screen printout.
 The build should mostly work now, but some tweaks need to be added to get rid of the red squiggly lines in the IDE.
 
 3. In the project settings, click on C/C+++ General>Paths and symbols. 
-  1. Under 'includes' for C the following include directories. 
+1. Under 'includes' for C language the following include directories. 
+   * the project root
+   * Two FREERTOS directories: ${FREERTOS_ROOT}/include and ${FREERTOS_ROOT}/portable/GCC/ARM_CM4F 
+1. Under "#symbols" for C language add 
+   * PART_TM4C1290NCPDT, not set this to any value
+   * FIRMWARE_VERSION, set to \\"dummy\\"" (yes, include the slashes and two closing quotes, don't ask.)
+
+This should be all that's required; if it does not work check the path to the compiler in the "MCU" setting.
 
 ### creating a `compile_commands.json`
 The python package `compiledb` can be used for this purpopse. Once installed (e.g. with `pip`) call it with

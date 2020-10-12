@@ -47,8 +47,13 @@ make -j DEBUG=1 VERBOSE=1
 for a debug build with full screen printout.
 
 ### Setting up the Eclipse project
-1. After downloading the code, start eclipse and import the code via File>New>Makefile Project with existing code. The code should mostly work now, but some tweaks need to be added. 
-1. 
+1. After downloading the code, start eclipse and import the code via File>New>Makefile Project with existing code. 
+1. Set the build to use the ARM compiler by opening the project preferences, navigate to C/C++ Build>Settings, and select "Gnu Tools for ARM Embedded". (If you don't have this option you need to install the ARM for embedded extension for Eclipse)
+
+The build should mostly work now, but some tweaks need to be added to get rid of the red squiggly lines in the IDE.
+
+3. In the project settings, click on C/C+++ General>Paths and symbols. 
+  1. Under 'includes' for C the following include directories. 
 
 ### creating a `compile_commands.json`
 The python package `compiledb` can be used for this purpopse. Once installed (e.g. with `pip`) call it with

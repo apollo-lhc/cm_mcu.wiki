@@ -9,6 +9,7 @@ On the LNX machines, use `screen`.
 screen  /dev/ttyUSB1 115200
 ```
 `screen` is a somewhat obscure piece of code; read the man page to see how to disconnect `(C-a k)`. 
+
 On the Zynq, use `minicom`.
 ```sh
 minicom -D /dev/ttyUL1

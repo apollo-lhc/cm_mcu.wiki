@@ -8,3 +8,5 @@ The projects directory contains a few projects used to bring up the MCU and the 
 
 
 See the table above right for other wiki pages.
+
+Also see the README in the base of the repo as well as in `projects/cm_mcu/` for useful information.

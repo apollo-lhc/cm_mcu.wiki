@@ -9,4 +9,4 @@ The projects directory contains a few projects used to bring up the MCU and the 
 
 See the table above right for other wiki pages.
 
-Also see the README in the base of the repo as well as in `projects/cm_mcu/` for useful information.
+Also see the README in the base of the repo as well as in [the README in the main project](https://github.com/apollo-lhc/cm_mcu/blob/master/projects/cm_mcu/README.md) `projects/cm_mcu/` for useful information.

@@ -10,7 +10,7 @@
 |UART1|  Zynq comms         |				   |
 |UART2|                     |				   |
 |UART3|                     |    IMPC comm (unused)	   |
-|UART4|  front panel UART   |    connected to zynq, unused |
+|UART4|  front panel UART   |    Zynq Tx-only mon data     |
 |UART5|                     |				   |
 |     |                     |				   |
 |I2C0 |  I2C slave from IPMC|   I2C slave from IPMC	   |

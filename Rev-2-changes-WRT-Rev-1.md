@@ -3,8 +3,32 @@
 1. Replace K_, V_ -> F1_, F2_ universally. All instances of KU -> F1, VU -> F2. 
 1. add new #ifdef that must be defined as either REV1 or REV2 (and not both)
 
+## Peripherals
+|     |  Rev 1              | Rev 2     	       	   |
+|-----|---------------------|------------------------------|
+|UART0|  IMPC comm (unused) |    Zynq and FP coms	   |
+|UART1|  Zynq comms         |				   |
+|UART2|                     |				   |
+|UART3|                     |    IMPC comm (unused)	   |
+|UART4|  front panel UART   |    connected to zynq, unused |
+|UART5|                     |				   |
+|     |                     |				   |
+|I2C0 |  I2C slave from IPMC|   I2C slave from IPMC	   |
+|I2C1 |  power supplies     |     power supplies and EEPROM|
+|I2C2 |  clocks  clocks     |				   |
+|I2C3 |  Fireflies, F2      |       Fireflies, F2	   |
+|I2C4 |  Fireflies, F1      |       Fireflies, F1	   |
+|I2C5 |                     |       FPGA readout           |
+|I2C6 |  FPGA readout       |				   |
 
-# building FW for Rev 1 vs Rev 2
+## JTAG
+
+Rev1: jumpers to select JTAG, shared chain between FPGAs and MCU. Auto-switch between FP and Zynq
+
+Rev2: MCU must set jumpers via GPIO pinouts and select Zynq/FP via GPIO
+
+
+## building FW for Rev 1 vs Rev 2
 The only change is that you need to define either REV1=1 or REV2=1 when invoking make at the top level
 ```
 make REV1=1

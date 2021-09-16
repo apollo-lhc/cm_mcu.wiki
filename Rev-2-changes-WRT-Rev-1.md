@@ -15,7 +15,7 @@
 |     |                     |				   |
 |I2C0 |  I2C slave from IPMC|   I2C slave from IPMC	   |
 |I2C1 |  power supplies     |     power supplies and EEPROM|
-|I2C2 |  clocks  clocks     |				   |
+|I2C2 |  clocks             |		clocks		   |
 |I2C3 |  Fireflies, F2      |       Fireflies, F2	   |
 |I2C4 |  Fireflies, F1      |       Fireflies, F1	   |
 |I2C5 |                     |       FPGA readout           |

@@ -27,6 +27,13 @@ Rev1: jumpers to select JTAG, shared chain between FPGAs and MCU. Auto-switch be
 
 Rev2: MCU must set jumpers via GPIO pinouts and select Zynq/FP via GPIO
 
+## Zynq monitoring path
+The code 'just works' with the hard UART with the exception that we need to change the register setting for one value in the Zynq (sets the sampling rate of the UART): 
+```
+regwrite=CM.CM_1.MONITOR.COUNT_16X_BAUD 0x1a
+```
+this shows both the register setting that needs to be updated (is 0x1b for the soft UART in Rev1). This line should go in /etc/SMBOOT.
+
 
 ## building FW for Rev 1 vs Rev 2
 The only change is that you need to define either REV1=1 or REV2=1 when invoking make at the top level

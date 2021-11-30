@@ -8,7 +8,7 @@ This is all that is strictly necessary.
 
 If you want to use an IDE there are two options.
 * Eclipse CDT. This is the basic Eclipse IDE for C/C++ programming. To make things easier it is suggested to grab it from [this specialized version for microcontrollers](https://gnu-mcu-eclipse.github.io). Install the binary from 'downloads' on this page. This includes not just the Eclipse and CDT but also specializations for working with ARM microcontrollers.
-* An alternative is [Visual Studio Code](https://code.visualstudio.com). This more modern IDE is good but takes some tweaking to get it to work with makefile projects. You need to generate a `compile_commands.json` file to make cross-references work properly, and also need to define custom rules to invoke `make`.
+* An alternative is [Visual Studio Code](https://code.visualstudio.com). This more modern IDE is good but takes some tweaking to get it to work with makefile projects. You need to generate a `compile_commands.json` file to make cross-references work properly, and also need to define custom rules to invoke `make`. Alternatively, an expansive config file (at the bottom of this page) can also help.
 
 ## Source code management with git/GitHub
 
@@ -38,11 +38,11 @@ The last two parts of the above directory path are internal to the FreeRTOS sour
 
 To build the code you just type
 ```
-make 
+make REV1=1
 ```
-Possible flags to consider are `DEBUG=1` for a debug build and `VERBOSE=1` to see how the compile commands are invoked. All other regular make options should work too. 
+Possible flags to consider are `DEBUG=1` for a debug build and `VERBOSE=1` to see how the compile commands are invoked. All other regular make options should work too. You need to specify Rev1 or Rev2.
 ```
-make -j DEBUG=1 VERBOSE=1
+make -j DEBUG=1 VERBOSE=1 REV2=1
 ```
 for a debug build with full screen printout.
 
@@ -68,3 +68,51 @@ The python package `compiledb` can be used for this purpopse. Once installed (e.
 compiledb make -w VERBOSE=1
 ```
 Both the `-w` flag and the verbose build are required. 
+
+### Alternative VSCode setup
+create this file in the base of the project:
+```
+% cat .vscode/c_cpp_properties.json
+{
+    "configurations": [
+        {
+            "name": "Mac",
+            "includePath": [
+                "${workspaceFolder}",
+                "${workspaceFolder}/inc",
+                "${workspaceFolder}/common",
+                "${workspaceFolder}/driverlib",
+                "${workspaceFolder}/projects/boot_loader",
+                "${workspaceFolder}/projects/cm_mcu",
+                "${FREERTOS_ROOT}/include",
+                "${FREERTOS_ROOT}/portable/GCC/ARM_CM4F"
+            ],
+            "defines": [
+                "REV2=1",
+                "PART_TM4C1290NCPDT",
+                "DEBUG=1",
+                "FIRMWARE_VERSION=\"test\"",
+                "TARGET_IS_TM4C129_RA1=1"
+            ],
+            "macFrameworkPath": [
+                "/System/Library/Frameworks",
+                "/Library/Frameworks"
+            ],
+            "compilerPath": "/Applications/ARM/bin/arm-none-eabi-gcc",
+            "cppStandard": "c++14",
+            "cStandard":"c11",
+            "intelliSenseMode": "gcc-arm"
+        }
+    ],
+    "version": 4
+}% 
+%
+```
+
+## Creating a release
+There is a yml file / github action for creating a release and populating the release page with the appropriate binary. *Do not* use the release page; instead create a release on the git CLI and push it to the repo. Please only tag the master branch.
+```
+% git tag  v0.31.14
+% git push --tags
+```
+The tag must be in a ["semver" format](https://semver.org)(i.e., vxx.yy.zz) where x,y, and z are two digit decimal numbers.   This should also populate the tag with the description based on the commit messages from the last release.

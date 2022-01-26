@@ -5,4 +5,5 @@ There are two ways to load a new firmware onto the TM4C.  These instructions ref
 ```sh
 sflash cm_mcu.bin -c /dev/ttyUSB1 
 ```
-Here, `cm_mcu.bin` is the name of the binary that you want to load into the microcontroller, and the tty device is the device that you connect to to see the front panel UART.  On the LNX machines, you can find `sflash` in `~pw94/src/mcu_tools/sflash`. You must not be connected to the microcontroller UART via `screen` simultaneously.
+
+Here, `cm_mcu.bin` is the name of the binary that you want to load into the microcontroller, and the tty device is the device that you connect to to see the CLI.  On the LNX machines, you can find `sflash` in `~pw94/src/mcu_tools/sflash`. You must not be connected to the microcontroller UART via `screen` simultaneously. The `sflash` binary is also installed by default on the zynq.

@@ -2,8 +2,8 @@
 The following assumes you are using a unix-based platform (Linux, MacOS, or WSL on Windows). That means you have access to `make`, `git`, etc, and is intended for development on a personal machine. The Cornell LNX machines (such as lnx4189) already have the appropriate tools installed.
 
 Download the following:
-* GCC compiler. [arm-none-eabi gcc compiler version 8-2018q4](https://launchpad.net/gcc-arm-embedded/+announcement/15181) Select the appropriate one for your platform
-* FreeRTOS. Download the source code for [FreeRTOS version 10.2.1](https://freertos.org)
+* GCC compiler. [arm-none-eabi gcc compiler, latest version 10.3.](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads) Select the appropriate one for your platform
+* FreeRTOS. Download the source code for [FreeRTOS version LTS 202012.03.](https://freertos.org)
 This is all that is strictly necessary.
 
 If you want to use an IDE there are two options.
@@ -38,11 +38,11 @@ The last two parts of the above directory path are internal to the FreeRTOS sour
 
 To build the code you just type
 ```
-make REV1=1
+make 
 ```
-Possible flags to consider are `DEBUG=1` for a debug build and `VERBOSE=1` to see how the compile commands are invoked. All other regular make options should work too. You need to specify Rev1 or Rev2.
+Possible flags to consider are `DEBUG=1` for a debug build and `VERBOSE=1` to see how the compile commands are invoked. All other regular make options should work too. You need to specify `REV1=1` if you are building for a REV1 CM. 
 ```
-make -j DEBUG=1 VERBOSE=1 REV2=1
+make -j DEBUG=1 VERBOSE=1 
 ```
 for a debug build with full screen printout.
 
@@ -94,10 +94,6 @@ create this file in the base of the project:
                 "FIRMWARE_VERSION=\"test\"",
                 "TARGET_IS_TM4C129_RA1=1"
             ],
-            "macFrameworkPath": [
-                "/System/Library/Frameworks",
-                "/Library/Frameworks"
-            ],
             "compilerPath": "/Applications/ARM/bin/arm-none-eabi-gcc",
             "cppStandard": "c++14",
             "cStandard":"c11",
@@ -108,6 +104,7 @@ create this file in the base of the project:
 }% 
 %
 ```
+Change the `compilerPath` to the location of `arm-none-eabi-gcc` that you downloaded at the start of this setup process.
 
 ## Creating a release
 There is a yml file / github action for creating a release and populating the release page with the appropriate binary. *Do not* use the release page; instead create a release on the git CLI and push it to the repo. Please only tag the master branch.

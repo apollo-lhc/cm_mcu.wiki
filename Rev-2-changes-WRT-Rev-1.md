@@ -6,10 +6,10 @@
 ## Peripherals
 |     |  Rev 1              | Rev 2     	       	   |
 |-----|---------------------|------------------------------|
-|UART0|  IMPC comm (unused) |    Zynq and FP coms	   |
+|UART0|  IPMC comm (unused) |    Zynq and FP coms	   |
 |UART1|  Zynq comms         |				   |
 |UART2|                     |				   |
-|UART3|                     |    IMPC comm (unused)	   |
+|UART3|                     |    IPMC comm (unused)	   |
 |UART4|  front panel UART   |    Zynq Tx-only mon data     |
 |UART5|                     |				   |
 |     |                     |				   |

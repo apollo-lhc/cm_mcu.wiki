@@ -6,7 +6,7 @@ Download the following:
 * FreeRTOS. Download the source code for [FreeRTOS version LTS 202012.03.](https://freertos.org)
 This is all that is strictly necessary.
 
-If you want to use an IDE there are two options.
+If you want to use an IDE here are two possible options. You don't need an IDE and can of course just use emacs/vim/nano/ed and make from your shell, if you prefer to go old skool.  
 * Eclipse CDT. This is the basic Eclipse IDE for C/C++ programming. To make things easier it is suggested to grab it from [this specialized version for microcontrollers](https://gnu-mcu-eclipse.github.io). Install the binary from 'downloads' on this page. This includes not just the Eclipse and CDT but also specializations for working with ARM microcontrollers.
 * An alternative is [Visual Studio Code](https://code.visualstudio.com). This more modern IDE is good but takes some tweaking to get it to work with makefile projects. You need to generate a `compile_commands.json` file to make cross-references work properly, and also need to define custom rules to invoke `make`. Alternatively, an expansive config file (at the bottom of this page) can also help.
 

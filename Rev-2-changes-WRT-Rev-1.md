@@ -13,9 +13,9 @@
 |UART4|  front panel UART   |    Zynq Tx-only mon data     |
 |UART5|                     |				   |
 |     |                     |				   |
-|I2C0 |  I2C slave from IPMC|   I2C slave from IPMC	   |
+|I2C0 |EEPROM and I2C slave from IPMC|   I2C slave from IPMC	   |
 |I2C1 |  power supplies     |     power supplies           |
-|I2C2 |  clocks             |      clocks and EEPROM	   |
+|I2C2 |  clocks             |     EEPROM and clocks 	   |
 |I2C3 |  Fireflies, F2      |       Fireflies, F2	   |
 |I2C4 |  Fireflies, F1      |       Fireflies, F1	   |
 |I2C5 |                     |       FPGA readout           |

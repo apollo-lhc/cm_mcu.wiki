@@ -48,7 +48,8 @@ for a debug build with full screen printout.
 
 ### Setting up the Eclipse project
 1. After downloading the code, start eclipse and import the code via File>New>Makefile Project with existing code. 
-1. Set the build to use the ARM compiler by opening the project preferences, navigate to C/C++ Build>Settings, and select "Gnu Tools for ARM Embedded". (If you don't have this option you need to install the ARM for embedded extension for Eclipse)
+1. Set the build to use the ARM compiler by opening the project preferences, navigate to C/C++ Build>Settings, and select "Gnu Tools for ARM Embedded". (If you don't have this option you need to install the ARM for embedded extension for Eclipse).
+1. in the project settings (Project>Properties) in C/C++ Build, unclick "use default make command" and change the make command to `make DEBUG=1`
 
 The build should mostly work now, but some tweaks need to be added to get rid of the red squiggly lines in the IDE.
 
@@ -56,11 +57,14 @@ The build should mostly work now, but some tweaks need to be added to get rid of
 1. Under 'includes' for C language the following include directories. 
    * the project root
    * Two FREERTOS directories: ${FREERTOS_ROOT}/include and ${FREERTOS_ROOT}/portable/GCC/ARM_CM4F 
-1. Under "#symbols" for C language add 
+1. Under "#symbols" for C language add the following settings for convenience. 
    * PART_TM4C1290NCPDT, not set this to any value
    * FIRMWARE_VERSION, set to \\"dummy\\"" (yes, include the slashes and two closing quotes, don't ask.)
+   * REV1=1 or REV2=1 as relevant
+   * DEBUG=1 so you can see exactly what's being compiled.
+   * __fp16 = float to take care of an annoying problem where the IDE doesn't understand the 16 bit float storage type in ARM.
 
-This should be all that's required; if it does not work check the path to the compiler in the "MCU" setting.
+This should be all that's required; if it does not work check the path to the compiler in the "MCU" setting. 
 
 ### creating a `compile_commands.json`
 The python package `compiledb` can be used for this purpopse. Once installed (e.g. with `pip`) call it with

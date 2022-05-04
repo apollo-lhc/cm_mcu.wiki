@@ -63,6 +63,7 @@ The build should mostly work now, but some tweaks need to be added to get rid of
    * REV1=1 or REV2=1 as relevant
    * DEBUG=1 so you can see exactly what's being compiled.
    * __fp16 = float to take care of an annoying problem where the IDE doesn't understand the 16 bit float storage type in ARM.
+   * `gcc` needs to be defined for the logging function until gcc supports the __FILE_NAME__ macro.
 
 This should be all that's required; if it does not work check the path to the compiler in the "MCU" setting. 
 

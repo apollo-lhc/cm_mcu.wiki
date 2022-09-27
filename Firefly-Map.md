@@ -17,4 +17,4 @@
 | F2_6  | 4 ch  | 129 | 18 |
 | F2_7  | 4 ch  | 130 | 19 |
 
-This does not describe the quads that run between the FPGAs. F1 and F2 are identical for Firefly maps. The _bit(s)_ column refers to the entry in the internal MCU masks.
+This does not describe the quads that run between the FPGAs. F1 and F2 are identical for Firefly maps. The _bit(s)_ column refers to the entry in the internal MCU masks. In the case of two bits for one entry, it is split into separate Tx and Rx modules. 

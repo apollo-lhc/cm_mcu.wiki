@@ -56,7 +56,7 @@ The build should mostly work now, but some tweaks need to be added to get rid of
 3. In the project settings, click on C/C+++ General>Paths and symbols. 
 1. Under 'includes' for C language the following include directories. 
    * the project root
-   * Two FREERTOS directories: ${FREERTOS_ROOT}/include and ${FREERTOS_ROOT}/portable/GCC/ARM_CM4F 
+   * Two FREERTOS directories: `${FREERTOS_ROOT}/include` and `${FREERTOS_ROOT}/portable/GCC/ARM_CM4F `
 1. Under "#symbols" for C language add the following settings for convenience. 
    * PART_TM4C1290NCPDT, not set this to any value
    * FIRMWARE_VERSION, set to \\"dummy\\"" (yes, include the slashes and two closing quotes, don't ask.)
@@ -66,6 +66,12 @@ The build should mostly work now, but some tweaks need to be added to get rid of
    * `gcc` needs to be defined for the logging function until gcc supports the __FILE_NAME__ macro.
 
 This should be all that's required; if it does not work check the path to the compiler in the "MCU" setting. 
+
+#### if eclipse forgets that your project is a c/c++ project
+Follow the instructions [from this SO post ](https://stackoverflow.com/questions/1323107/adding-a-c-c-nature-to-an-eclipse-project) here to re-add the c/c++ nature:
+* Right-click on the project.
+* Select: New -> Other
+* Under C/C++, select "Convert to a C/C++ project"
 
 ### creating a `compile_commands.json`
 The python package `compiledb` can be used for this purpopse. Once installed (e.g. with `pip`) call it with

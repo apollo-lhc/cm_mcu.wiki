@@ -124,3 +124,11 @@ There is a yml file / github action for creating a release and populating the re
 % git push --tags
 ```
 The tag must be in a ["semver" format](https://semver.org)(i.e., vxx.yy.zz) where x,y, and z are two digit decimal numbers.   This should also populate the tag with the description based on the commit messages from the last release.
+
+## Subtree of `sm_cm_config`
+The repository `sm_cm_config` is added as a [git subtree](https://www.howtogeek.com/devops/how-to-use-git-subtree-to-manage-multiple-project-repositories/). Some commands to use subtrees.
+
+```sh
+git subtree push --prefix sm_cm_config sm_cm_config main  
+git subtree pull --prefix sm_cm_config sm_cm_config
+```

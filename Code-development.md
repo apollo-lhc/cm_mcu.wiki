@@ -129,6 +129,10 @@ The tag must be in a ["semver" format](https://semver.org)(i.e., vxx.yy.zz) wher
 The repository `sm_cm_config` is added as a [git subtree](https://www.howtogeek.com/devops/how-to-use-git-subtree-to-manage-multiple-project-repositories/). Some commands to use subtrees.
 
 ```sh
+# push local changes to remote
 git subtree push --prefix sm_cm_config sm_cm_config main  
+# pull changes from remote to local
 git subtree pull --prefix sm_cm_config sm_cm_config
+# diff of local repo compared to main branch of subtree 
+git diff sm_cm_config/main   
 ```

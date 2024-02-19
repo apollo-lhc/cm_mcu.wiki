@@ -133,6 +133,6 @@ The repository `sm_cm_config` is added as a [git subtree](https://www.howtogeek.
 git subtree push --prefix sm_cm_config sm_cm_config main  
 # pull changes from remote to local
 git subtree pull --prefix sm_cm_config sm_cm_config
-# diff of local repo compared to main branch of subtree 
-git diff sm_cm_config/main   
+# diff of local repo compared to main branch of subtree. Locally our branch is "master"
+git diff sm_cm_config/main master:sm_cm_config
 ```

@@ -2,9 +2,10 @@
 The following assumes you are using a unix-based platform (Linux, MacOS, or WSL on Windows). That means you have access to `make`, `git`, etc, and is intended for development on a personal machine. The Cornell LNX machines (such as lnx4189) already have the appropriate tools installed.
 
 Download the following:
-* GCC compiler. [arm-none-eabi gcc compiler, latest version 10.3.](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads) Select the appropriate one for your platform
-* FreeRTOS. Download the source code for [FreeRTOS version LTS 202012.03.](https://freertos.org)
+* GCC compiler. [arm-none-eabi gcc compiler, latest version (13 as of 4/2024).](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads) Select the appropriate one for your platform
 This is all that is strictly necessary.
+
+The code uses FreeRTOS as a git submodule. 
 
 If you want to use an IDE here are two possible options. You don't need an IDE and can of course just use emacs/vim/nano/ed and make from your shell, if you prefer to go old skool.  
 * Eclipse CDT. This is the basic Eclipse IDE for C/C++ programming. To make things easier it is suggested to grab it from [this specialized version for microcontrollers](https://gnu-mcu-eclipse.github.io). Install the binary from 'downloads' on this page. This includes not just the Eclipse and CDT but also specializations for working with ARM microcontrollers.
@@ -30,17 +31,12 @@ git checkout my-branch-name
 on your local machine.
 
 ## Building the code
-You need to make sure the downloaded compiler is in your path. Then, in your shell, you need to set up one environment variable to point the build at your FreeRTOS code
-```
-export FREERTOS_ROOT=/base/of/install/FreeRTOS/Source
-```
-The last two parts of the above directory path are internal to the FreeRTOS source code tree.
-
+You need to make sure the downloaded compiler is in your path. 
 To build the code you just type
 ```
 make 
 ```
-Possible flags to consider are `DEBUG=1` for a debug build and `VERBOSE=1` to see how the compile commands are invoked. All other regular make options should work too. You need to specify `REV1=1` if you are building for a REV1 CM. 
+Possible flags to consider are `DEBUG=1` for a debug build and `VERBOSE=1` to see how the compile commands are invoked. All other regular make options should work too. You need to specify `REV1=1` if you are building for a REV1 CM.  Rev2 is default.
 ```
 make -j DEBUG=1 VERBOSE=1 
 ```
@@ -63,7 +59,6 @@ The build should mostly work now, but some tweaks need to be added to get rid of
    * REV1=1 or REV2=1 as relevant
    * DEBUG=1 so you can see exactly what's being compiled.
    * __fp16 = float to take care of an annoying problem where the IDE doesn't understand the 16 bit float storage type in ARM.
-   * `gcc` needs to be defined for the logging function until gcc supports the __FILE_NAME__ macro.
 
 This should be all that's required; if it does not work check the path to the compiler in the "MCU" setting. 
 
@@ -95,8 +90,6 @@ create this file in the base of the project:
                 "${workspaceFolder}/driverlib",
                 "${workspaceFolder}/projects/boot_loader",
                 "${workspaceFolder}/projects/cm_mcu",
-                "${FREERTOS_ROOT}/include",
-                "${FREERTOS_ROOT}/portable/GCC/ARM_CM4F"
             ],
             "defines": [
                 "REV2=1",

@@ -121,6 +121,11 @@ The tag must be in a ["semver" format](https://semver.org)(i.e., vxx.yy.zz) wher
 ## Subtree of `sm_cm_config`
 The repository `sm_cm_config` is added as a [git subtree](https://www.howtogeek.com/devops/how-to-use-git-subtree-to-manage-multiple-project-repositories/). Some commands to use subtrees.
 
+To make using the subtree easier, set up a shorthand to track the remote:
+```
+git remote add -f sm_cm_config git@github.com:apollo-lhc/sm_cm_config.git
+```
+Then see commands like the following.
 ```sh
 # update the local subtree for diffs, e.g.
 git remote update

@@ -7,6 +7,10 @@
 1. Consider dropping support for Rev1?
 1. new production test firmware.
 
+## What hasn't changed
+1. no changes to peripheral layout
+1. no changes to clocking I/O expander, DC/DC converters
+
 
 # Changes to the MCU code in moving from Rev 1 to Rev 2 (and supporting both)
 

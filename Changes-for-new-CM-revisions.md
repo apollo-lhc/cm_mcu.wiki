@@ -1,3 +1,13 @@
+# Changes for move from Rev2 to Rev3
+
+1. New #ifdef for Rev3
+1. All clock chips are now Si5395 (simplification)
+1. Rework I/O expanders for optics/fireflies 
+1. Update to new Firefly layout (merge 3 4-channel transceivers into one 12-channel transmit/receive pair).
+1. Consider dropping support for Rev1?
+1. new production test firmware.
+
+
 # Changes to the MCU code in moving from Rev 1 to Rev 2 (and supporting both)
 
 1. Replace K_, V_ -> F1_, F2_ universally. All instances of KU -> F1, VU -> F2. 

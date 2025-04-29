@@ -1,4 +1,4 @@
-This page describes how the monitoring data is sent to the Zynq. The transmission occurs via a unidirectional UART channel that sends data every so often to the zynq. On the Zynq, the data is interpreted via a file in `/fw/CM/…` called `PL_MEM_CM.xml`. This file is generated when you type `make release` while building the CM FW. This file is different for different CM hardware revisions.
+This page describes how the monitoring data is sent to the Zynq. The transmission occurs via a unidirectional UART channel that sends data every so often to the zynq. On the Zynq, the data is interpreted via a file in the `/fw/CM/CornellCM_MCU/address_table/modules_CM_MCU` directory called `PL_MEM_CM.xml`. This file is generated when you type `make release` while building the CM FW. This file is different for different CM hardware revisions.
 
 The data for generating this file is stored in a YAML file in the `sm_cm_config/data` directory. This YAML file is used in two ways: it is used to generate the XML file and also used to generate two source files that are included in the firmware build. The source files that are generated include the data offsets of each block of monitoring data in the YAML file. However, the location _within_ these blocks is determined by the relevant function `zm_set…` function and must be manually synchronized with the data in the YAML file (beware!)
 
@@ -52,7 +52,7 @@ The structure of the YAML file is as follows.
       - LOSOOF_IN
       - STICKY_FLG
 ```
-The `mcu_call` field determines the C function that will be used, with `zm_set_` prepended. If needed, the field `mcu_extra_call` is appended to the argument list. The `start` field is where the data is placed in the memory, and the `count` field is used to make sure that there are no overlaps. This number is cross-compared to the calculated size (number of entries in the names list multiplied by the postfixes list size.) 
+The `mcu_call` field determines the C function that will be used, with `zm_set_` prepended. If needed, the field `mcu_extra_call` is appended to the argument list. The `start` field is where the data is placed in the memory, and the `count` field is used to make sure that there are no overlaps. This number is cross-compared to the calculated size (number of entries in the names list multiplied by the postfixes list size.)  The `type` and `extra` fields are used in the XML file; in particular, the `extra` field defines the table used for displaying the data in `BUTool` on the Zynq.
 
 In the XML file entries are created for the "names" list with sub-entries for the post-fixes. For instance, for R0A above it looks as follows:
 ```xml
